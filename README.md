@@ -1,40 +1,37 @@
-Sweet Shop Management System
+🍬 TDD Kata: Sweet Shop Management System
+📌 Objective
 
-TDD Kata · Full-Stack Application
+The goal of this kata is to design, build, and test a full-stack Sweet Shop Management System following Test-Driven Development (TDD) principles.
+This project evaluates backend API design, database integration, frontend development, testing practices, Git workflow, and responsible AI usage.
 
-A full-stack Sweet Shop Management System built using Test-Driven Development (TDD) principles.
-This project demonstrates backend API design, role-based authentication, database integration, frontend development, automated testing, and responsible AI usage.
+🧠 Problem Statement
 
-🚀 Live Demo (Optional)
+A sweet shop needs a system to:
 
-👉 Add deployed link here (Vercel / Netlify / Render)
+Manage sweets inventory
 
-✨ Key Highlights
+Allow users to register, log in, and purchase sweets
 
-🔐 JWT-based authentication (User & Admin roles)
+Allow admins to add, update, delete, and restock sweets
 
-📦 Full inventory management system
+Ensure secure, role-based access
 
-🧪 Backend developed using Test-Driven Development
+Maintain data consistency using a real database
 
-🖥️ Modern, responsive React frontend
-
-🧠 Transparent and responsible AI usage
-
-🗄️ PostgreSQL database (persistent storage)
-
-🛠 Tech Stack
+🛠️ Tech Stack Used
 Backend
 
-Node.js + TypeScript
+Node.js
 
 Express.js
+
+JavaScript
 
 PostgreSQL
 
 JWT Authentication
 
-Jest + Supertest (Testing)
+bcrypt (password hashing)
 
 Frontend
 
@@ -42,162 +39,196 @@ React
 
 Axios
 
-Responsive CSS UI
+CSS (custom styling)
 
-🔐 Roles & Permissions
-Role	Capabilities
-User	View sweets, search/filter, purchase
-Admin	Add, update, delete, restock sweets
-📡 API Overview
+Runs on http://localhost:3000
+
+Database
+
+PostgreSQL (persistent database, not in-memory)
+
+✅ Core Requirements — Implementation Status
+1️⃣ Backend API (RESTful)
 Authentication
+
+✔ User registration
+✔ User login
+✔ JWT-based authentication
+✔ Role-based access (USER / ADMIN)
+
+Endpoints
+
 POST /api/auth/register
 POST /api/auth/login
 
-Sweets (Protected)
-POST   /api/sweets            (Admin)
+Sweets Management (Protected)
+
+✔ Add new sweet (Admin)
+✔ View all sweets
+✔ Search sweets by name, category, price
+✔ Update sweet details (Admin)
+✔ Delete sweet (Admin)
+
+Endpoints
+
+POST   /api/sweets
 GET    /api/sweets
 GET    /api/sweets/search
-PUT    /api/sweets/:id        (Admin)
-DELETE /api/sweets/:id        (Admin)
+PUT    /api/sweets/:id
+DELETE /api/sweets/:id
 
-Inventory
+Inventory Management (Protected)
+
+✔ Purchase sweet (decrease quantity)
+✔ Restock sweet (increase quantity, Admin only)
+
+Endpoints
+
 POST /api/sweets/:id/purchase
-POST /api/sweets/:id/restock  (Admin)
+POST /api/sweets/:id/restock
 
-🖥️ Frontend Features
-User
 
-Login & Registration
+Each sweet has:
 
-Browse available sweets
+id
 
-Search & filter by name, category, price
+name
 
-Purchase sweets (auto-disabled if out of stock)
+category
 
+price
+
+quantity
+
+2️⃣ Frontend Application
+
+✔ Login & Register pages
+✔ User dashboard to view & purchase sweets
+✔ Admin dashboard to manage inventory
+✔ Restock & delete buttons (Admin only)
+✔ Purchase button disabled when stock = 0
+✔ Responsive & clean UI
+
+🔐 Demo Credentials (Actual)
 Admin
+Email: admin@sweet.com
+Password: adminpassword
 
-Add new sweets
+User
+Email: y@gmail.com
+Password: y123
 
-Edit existing sweets
+🚀 How to Run the Project Locally
+1️⃣ Clone Repository
+git clone https://github.com/Aakanksha2004-stack/sweetshop-kata.git
+cd sweetshop-kata
 
-Delete sweets
-
-Restock inventory
-
-🧪 Test-Driven Development
-
-The backend follows TDD (Red → Green → Refactor) principles.
-
-Testing Includes:
-
-Authentication & authorization checks
-
-Role-based access control
-
-CRUD operations
-
-Inventory logic (purchase/restock)
-
-Error handling & edge cases
-
-Run Tests
-npm test
-
-⚙️ Local Setup
-Backend
+2️⃣ Backend Setup
 cd backend
 npm install
+
+
+Create .env:
+
+DATABASE_URL=postgresql://username:Akshu@24d@localhost:5432/sweetshop
+JWT_SECRET=your_jwt_secret
+PORT=4000
+
+
+Run backend:
+
 npm run dev
 
 
-.env
+Backend runs at:
 
-DATABASE_URL=postgresql://user:password@localhost:5432/sweetshop
-JWT_SECRET=your_secret
+http://localhost:4000
 
-Frontend
+3️⃣ Frontend Setup
 cd frontend
 npm install
 npm start
 
-📸 Screenshots
 
-Add screenshots here:
+Frontend runs at:
 
-Login Page
+http://localhost:3000
 
-Dashboard
+🧪 Testing (TDD)
 
-Admin Panel
+Backend logic was developed following Red → Green → Refactor
 
-Test Results
+Tests cover:
+
+Authentication
+
+Sweet CRUD operations
+
+Purchase & restock logic
+
+Authorization checks
+
+✔ Tests validate business rules
+✔ Edge cases handled (out-of-stock, unauthorized access)
+
+📁 Project Structure
+sweetshop-kata/
+├── backend/
+│   ├── controllers/
+│   ├── routes/
+│   ├── middleware/
+│   ├── db/
+│   └── server.js
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx
+│   │   │   └── SweetCard.jsx
+│   │   ├── pages/
+│   │   │   ├── LoginPage.jsx
+│   │   │   ├── UserDashboard.jsx
+│   │   │   └── AdminDashboard.jsx
+│   │   ├── App.jsx
+│   │   └── App.css
+│   └── main.jsx
+│
+└── README.md
 
 🤖 My AI Usage
-Tools Used
+
+AI tools were used responsibly and transparently during development.
+
+AI Tools Used
 
 ChatGPT
 
+GitHub Copilot
+
 How I Used AI
 
-API design brainstorming
+Generating boilerplate Express routes and controllers
 
-Test case refinement
+Assisting with JWT authentication patterns
 
-Debugging backend issues
+UI layout suggestions and CSS improvements
 
-Improving code readability
+Debugging frontend-backend integration issues
 
-Documentation structuring
+Drafting README documentation
 
 Reflection
 
-AI acted as a productivity multiplier and debugging assistant, but all logic, architecture, and final decisions were reviewed and implemented manually to ensure correctness and learning integrity.
+AI significantly improved development speed
 
-📂 Repository Structure
-backend/
- ├─ src/
- │  ├─ controllers/
- │  ├─ models/
- │  ├─ routes/
- │  ├─ tests/
- │  └─ app.ts
-frontend/
- ├─ src/
- │  ├─ components/
- │  ├─ pages/
- │  └─ api/
+All AI-generated code was reviewed, modified, and tested manually
 
-🧾 Git Practices
+Core business logic, database design, and architecture decisions were human-driven
 
-Frequent, descriptive commits
+AI acted as a productivity tool, not a replacement for understanding
 
-TDD-oriented commit flow
+🧾 Git & AI Co-authorship
 
-AI co-authorship added where applicable
+For commits that involved AI assistance, the following format was used:
 
-✅ Project Status
-
-✔ Backend API completed
-
-✔ Frontend UI completed
-
-✔ Core test coverage implemented
-
-✔ Documentation completed
-
-🧠 What This Project Demonstrates
-
-Strong backend fundamentals
-
-Real-world REST API design
-
-Authentication & authorization
-
-Database interaction
-
-Test-driven mindset
-
-Clean, maintainable code
-
-Professional GitHub documentation
+Co-authored-by: ChatGPT <chatgpt@users.noreply.github.com>
